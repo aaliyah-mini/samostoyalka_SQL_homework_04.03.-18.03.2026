@@ -1,0 +1,78 @@
+-- Создание таблицы сотрудников
+
+CREATE TABLE Employees(
+	id SERIAL PRIMARY KEY,
+	full_name VARCHAR(100),
+	age INT,
+	position VARCHAR(100),
+	salary NUMERIC(10,2),
+	is_active BOOLEAN
+);
+
+-- Заполнение таблицы 10 записями через INSERT
+
+INSERT INTO Employees (full_name, age, position, salary, is_active) VALUES
+('Grigoriev Maxim Valerievich', 34, 'Senior Economist', 64800.50, TRUE),
+('Popova Olga Igorevna', 23, 'Secretary', 50300.60, TRUE),
+('Borisov Roman Olegovich', 41, 'Branch Manager', 86100.00, FALSE),
+('Fedorova Tatyana Nikolaevna', 31, 'Manager', 49200.50, TRUE),
+('Zakharov Anton Andreevich', 39, 'Electrician', 67000.80, TRUE),
+('Morozova Svetlana Pavlovna', 24, 'Accountant', 35000.99, FALSE),
+('Egorov Denis Sergeevich', 34, 'Construction Engineer', 86000.10, FALSE),
+('Novikova Ekaterina Vladimirovna', 30, 'Purchasing Agent', 66300.20, TRUE),
+('Kirillov Yuri Mikhailovich', 40, 'Software Developer', 130000.00, TRUE),
+('Volkova Julia Stepanovna', 20, 'Assistant', 39000.30, FALSE);
+
+-- Заполнение таблицы 6 записями через INSERT (имя первое, отчество второе, фамилия третье по порядку)
+
+INSERT INTO Employees (full_name, age, position, salary, is_active) VALUES
+('Boris Mikhailovich Zhuravlev', 31, 'Data Analyst', 76000.30, FALSE),
+('Yaroslav Grigorievich Davydov', 38, 'Sales Manager', 74900.80, TRUE),
+('Veronika Valeryevna Belyaeva', 23, 'Consultant', 38500.10, TRUE),
+('Olga Igorevna Trofimova', 43, 'Logistics Specialist', 64000.00, FALSE),
+('Aleksey Semenovich Ivanov ', 39, 'Underwriter', 78000.10, TRUE),
+('Zlata Pavlovna Kuznetsova', 24, 'Copywriter', 36900.40, FALSE);
+
+
+
+
+
+-- Создание процедуры по добавлению нового сотрудника
+
+CREATE OR REPLACE PROCEDURE add_employee(
+	p_full_name VARCHAR(100),
+	p_age INT,
+	p_position VARCHAR(100),
+	p_salary NUMERIC(10,2),
+	p_is_active BOOLEAN DEFAULT TRUE
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+	INSERT INTO Employees (full_name, age, position, salary, is_active)
+	VALUES (p_full_name, p_age, p_position, p_salary, p_is_active);
+END;
+$$;
+
+-- Заполнение таблицы 10 записями через процедуру
+
+CALL add_employee('Ershov Vasily Nikolaevich', 35, 'Architect', 80100.00, FALSE);
+CALL add_employee('Melnikova Alina Romanovna', 25, 'Credit Specialist', 54000.30, TRUE);
+CALL add_employee('Sokolov Georgy Vitalievich', 43, 'Design Engineer', 95000.35, TRUE);
+CALL add_employee('Petrova Galina Yuryevna', 40, 'Auditor', 62000.00, FALSE);
+CALL add_employee('Pavlov Viktor Andreevich', 37, 'Tester', 93000.26, TRUE);
+CALL add_employee('Frolova Elena Olegovna', 30, 'Insurance Agent', 74000.60, TRUE);
+CALL add_employee('Novikov Alexey Timofeevich', 43, 'Driver', 73200.00, TRUE);
+CALL add_employee('Morozova Alla Sergeevna', 23, 'HR Specialist', 39700.80, FALSE);
+CALL add_employee('Fedorov Artem Viktorovich', 36, 'Production Manager', 90400.30, FALSE);
+CALL add_employee('Lebedeva Maria Evgenyevna', 31, 'Translator', 69000.20, TRUE);
+
+-- Заполнение таблицы 6 записями через процедуру (имя первое, отчество второе, фамилия третье по порядку)
+
+CALL add_employee('Igor Olegovich Zaitsev', 32, 'Broker', 82000.50, TRUE);
+CALL add_employee('Polina Mikhailovna Grigorieva', 37, 'Notary', 4700.35, FALSE);
+CALL add_employee('Evgeny Dmitrievich Kharitonov', 23, 'Lawyer', 40500.10, TRUE);
+CALL add_employee('Anastasia Maksimovna Petrova', 35, 'Technical Writer', 50200.60, TRUE);
+CALL add_employee('Anna Vitalievna Kazantseva', 26, 'Methodologist', 53100.80, TRUE);
+CALL add_employee('Denis Borisovich Efimov', 34, 'Business Analyst', 79100.30, FALSE);
+

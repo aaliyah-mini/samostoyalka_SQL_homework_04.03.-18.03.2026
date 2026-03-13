@@ -1,0 +1,21 @@
+
+-- Создайте DO-блок: 
+-- - Если средняя зарплата > 60000 — вывести "Высокий уровень"
+-- - Иначе — "Обычный уровень"
+
+
+DO $$
+DECLARE
+    middle_salary NUMERIC(10,2);
+BEGIN
+    SELECT AVG(salary) INTO middle_salary -- вычисляем среднюю зп через агрегатную функцию AVG
+    FROM Employees;
+
+    IF middle_salary > 60000 THEN
+        RAISE NOTICE 'Высокий уровень';
+    ELSE
+        RAISE NOTICE 'Обычный уровень';
+    END IF;
+END $$;
+
+

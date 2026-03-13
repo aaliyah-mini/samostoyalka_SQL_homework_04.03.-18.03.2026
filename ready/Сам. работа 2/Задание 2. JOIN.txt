@@ -1,0 +1,97 @@
+
+-- 1. Вывести все заказы с именами клиентов
+
+SELECT Orders_8.id AS order_id,  
+       Customers_8.name AS customer_name,
+       Orders_8.order_date
+FROM Orders_8
+INNER JOIN Customers_8 ON Orders_8.customer_id = Customers_8.id;
+
+
+
+-- 2. Вывести список товаров в каждом заказе
+
+SELECT 
+    Orders_8.id AS order_id,
+    Products_8.title AS product_title,
+    Order_items_8.quantity
+FROM Orders_8
+INNER JOIN Order_items_8 ON Orders_8.id = Order_items_8.order_id
+INNER JOIN Products_8 ON Order_items_8.product_id = Products_8.id
+ORDER BY Orders_8.id;
+
+
+-- 3. Посчитать общую сумму каждого заказа
+
+SELECT 
+    Orders_8.id AS order_id,
+    SUM(Products_8.price * Order_items_8.quantity) AS total_sum
+FROM Orders_8
+INNER JOIN Order_items_8 ON Orders_8.id = Order_items_8.order_id
+INNER JOIN Products_8 ON Order_items_8.product_id = Products_8.id
+GROUP BY Orders_8.id
+ORDER BY Orders_8.id;
+
+
+-- 4. Вывести клиентов, у которых нет заказов (LEFT JOIN)
+
+SELECT Customers_8.id, Customers_8.name
+FROM Customers_8
+LEFT JOIN Orders_8 ON Customers_8.id = Orders_8.customer_id
+WHERE Orders_8.id IS NULL;
+
+
+
+
+-- 5. Найти самый дорогой товар в каждом заказе
+
+-- 1 способ
+
+SELECT 
+    Orders_8.id AS order_id,
+    Products_8.title AS product_title,
+    Products_8.price,
+    Order_items_8.quantity
+FROM Orders_8
+INNER JOIN Order_items_8 ON Orders_8.id = Order_items_8.order_id
+INNER JOIN Products_8 ON Order_items_8.product_id = Products_8.id
+INNER JOIN (  -- добавляю подзапрос с макс. ценой
+    SELECT 
+        Order_items_8.order_id,
+        MAX(Products_8.price) AS max_price
+    FROM Order_items_8
+    INNER JOIN Products_8 ON Order_items_8.product_id = Products_8.id
+    GROUP BY Order_items_8.order_id
+) AS max_prices ON Orders_8.id = max_prices.order_id 
+                AND Products_8.price = max_prices.max_price
+ORDER BY Orders_8.id;
+
+
+-- 2 способ
+
+SELECT 
+    o.id AS order_id,
+    p.title AS product_title,
+    p.price,
+    oi.quantity
+FROM Orders_8 o
+INNER JOIN Order_items_8 oi ON o.id = oi.order_id
+INNER JOIN Products_8 p ON oi.product_id = p.id
+WHERE p.price = (  -- проверяю, что цена товара – макс.  цена в данном заказе
+    SELECT MAX(p2.price)
+    FROM Order_items_8 oi2
+    INNER JOIN Products_8 p2 ON oi2.product_id = p2.id
+    WHERE oi2.order_id = o.id
+)
+ORDER BY o.id;
+
+-- 3 способ
+
+SELECT DISTINCT ON (oi.order_id) -- в третьих, фильтр DISTINCT ON оставляет только первую запись для каждого заказа
+    oi.order_id,
+    p.title AS most_expensive_product,
+    p.price
+FROM Order_items_8 oi
+JOIN Products_8 p ON oi.product_id = p.id -- во-первых, соединяю 2 таблицы 
+ORDER BY oi.order_id, p.price DESC; -- во-вторых, сортирую по id заказу и по цене товаров внутри заказа
+

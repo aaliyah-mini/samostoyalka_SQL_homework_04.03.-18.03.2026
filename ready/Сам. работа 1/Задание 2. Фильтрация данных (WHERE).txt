@@ -1,0 +1,41 @@
+
+-- 1) Вывести всех сотрудников старше 30 лет.
+
+SELECT * FROM Employees
+WHERE age > 30;
+
+
+-- 2) Вывести сотрудников с зарплатой от 40 000 до 80 000.
+
+SELECT * FROM Employees
+WHERE salary BETWEEN 40000 AND 80000;
+
+
+
+-- 3) Найти сотрудников с должностью "Manager".
+
+SELECT * FROM Employees
+WHERE position = 'Manager';
+
+
+
+-- 4) Найти сотрудников, имя которых начинается на "A".
+
+SELECT * FROM Employees
+WHERE full_name LIKE 'A%';  -- если имя сотрудника идет первым по очереди в full_name
+
+-- 2 вариант 
+
+SELECT * FROM Employees
+WHERE full_name LIKE '%A%';  -- (если имя идет не первым по очереди в full_name, но здесь будут еще отображаться сотрудники, у которых и отчество начинается на "A".)
+
+
+
+
+
+-- 5) Вывести активных сотрудников младше 25 лет.
+
+SELECT * FROM Employees
+WHERE is_active = TRUE AND age < 25;
+
+

@@ -1,0 +1,37 @@
+
+-- Выведите список сотрудников и добавьте столбец: 
+-- - Если salary > 70000 → "Высокая"; 
+-- - Если salary между 40000 и 70000 → "Средняя";
+-- - Иначе → "Низкая";
+
+
+-- 1 вариант (все поля)
+
+SELECT
+    id,
+    full_name,
+    age,
+    position,
+    is_active,
+    salary,
+    CASE
+        WHEN salary > 70000 THEN 'Высокая'
+        WHEN salary BETWEEN 40000 AND 70000 THEN 'Средняя'
+        ELSE 'Низкая'
+    END AS salary_level
+FROM Employees;
+
+
+-- 2 вариант (без поля id и is_active)
+
+SELECT
+    full_name,
+    age,
+    position,
+    salary,
+    CASE
+        WHEN salary > 70000 THEN 'Высокая'
+        WHEN salary BETWEEN 40000 AND 70000 THEN 'Средняя'
+        ELSE 'Низкая'
+    END AS salary_level
+FROM Employees;
